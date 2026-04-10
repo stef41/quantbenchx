@@ -1,7 +1,7 @@
-"""Tests for quantbench.compare."""
+"""Tests for quantbenchx.compare."""
 
-from quantbench._types import DType, ModelProfile, QuantFormat, QuantProfile, TensorInfo
-from quantbench.compare import compare_formats, compare_profiles
+from quantbenchx._types import DType, ModelProfile, QuantFormat, QuantProfile, TensorInfo
+from quantbenchx.compare import compare_formats, compare_profiles
 
 
 def _make_profile(name: str, dtype: DType = DType.Q4_K_M, n_tensors: int = 3) -> ModelProfile:

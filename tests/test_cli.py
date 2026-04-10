@@ -1,4 +1,4 @@
-"""Tests for quantbench.cli."""
+"""Tests for quantbenchx.cli."""
 
 import struct
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from quantbench.cli import cli
+from quantbenchx.cli import cli
 
 
 @pytest.fixture

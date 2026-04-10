@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from quantbench._types import DType, ModelProfile
+from quantbenchx._types import DType, ModelProfile
 
 # Sensitivity heuristics based on layer position and type
 _SENSITIVITY_KEYWORDS = {

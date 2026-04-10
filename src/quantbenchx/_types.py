@@ -1,4 +1,4 @@
-"""Core types for quantbench."""
+"""Core types for quantbenchx."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any, Dict, List
 
 
 class QuantbenchError(Exception):
-    """Base exception for quantbench."""
+    """Base exception for quantbenchx."""
 
 
 class QuantFormat(Enum):

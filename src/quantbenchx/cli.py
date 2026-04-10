@@ -1,4 +1,4 @@
-"""CLI for quantbench."""
+"""CLI for quantbenchx."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ def _build_cli():  # type: ignore[no-untyped-def]
     try:
         import click
     except ImportError:
-        raise SystemExit("CLI dependencies required: pip install quantbench[cli]")
+        raise SystemExit("CLI dependencies required: pip install quantbenchx[cli]")
 
     @click.group()
-    @click.version_option(package_name="quantbench")
+    @click.version_option(package_name="quantbenchx")
     def cli() -> None:
-        """quantbench — quantization quality analyzer."""
+        """quantbenchx — quantization quality analyzer."""
 
     @cli.command()
     @click.argument("model_path", type=click.Path(exists=True))
@@ -24,9 +24,9 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.option("--markdown", "-m", is_flag=True)
     def profile(model_path: str, json_out: Optional[str], markdown: bool) -> None:
         """Profile a quantized model file (GGUF or safetensors)."""
-        from quantbench.predict import estimate_quality
-        from quantbench.profile import profile_gguf, profile_safetensors
-        from quantbench.report import (
+        from quantbenchx.predict import estimate_quality
+        from quantbenchx.profile import profile_gguf, profile_safetensors
+        from quantbenchx.report import (
             format_markdown,
             format_report_rich,
             format_report_text,
@@ -61,8 +61,8 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.argument("model_b", type=click.Path(exists=True))
     def compare(model_a: str, model_b: str) -> None:
         """Compare two quantized model files."""
-        from quantbench.compare import compare_profiles
-        from quantbench.profile import profile_gguf, profile_safetensors
+        from quantbenchx.compare import compare_profiles
+        from quantbenchx.profile import profile_gguf, profile_safetensors
 
         def _load(path: str):  # type: ignore[no-untyped-def]
             p = Path(path)
@@ -83,8 +83,8 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.argument("model_path", type=click.Path(exists=True))
     def layers(model_path: str) -> None:
         """Show layerwise analysis for a quantized model."""
-        from quantbench.layerwise import analyze_layers
-        from quantbench.profile import profile_gguf, profile_safetensors
+        from quantbenchx.layerwise import analyze_layers
+        from quantbenchx.profile import profile_gguf, profile_safetensors
 
         p = Path(model_path)
         if p.suffix == ".gguf":
@@ -132,8 +132,8 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.option("--target-bpw", type=float, default=4.5)
     def recommend(model_path: str, target_bpw: float) -> None:
         """Recommend mixed-precision quantization strategy."""
-        from quantbench.layerwise import recommend_mixed_quant
-        from quantbench.profile import profile_gguf, profile_safetensors
+        from quantbenchx.layerwise import recommend_mixed_quant
+        from quantbenchx.profile import profile_gguf, profile_safetensors
 
         p = Path(model_path)
         if p.suffix == ".gguf":

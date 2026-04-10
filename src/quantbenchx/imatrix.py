@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Optional, Union
 
-from quantbench._types import QuantbenchError
+from quantbenchx._types import QuantbenchError
 
 
 @dataclass

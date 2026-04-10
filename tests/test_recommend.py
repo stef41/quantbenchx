@@ -1,10 +1,10 @@
-"""Tests for quantbench.recommend."""
+"""Tests for quantbenchx.recommend."""
 
 from __future__ import annotations
 
 import pytest
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,
@@ -12,7 +12,7 @@ from quantbench._types import (
     QuantProfile,
     TensorInfo,
 )
-from quantbench.recommend import Recommendation, format_recommendation, recommend
+from quantbenchx.recommend import Recommendation, format_recommendation, recommend
 
 # ── helpers ──────────────────────────────────────────────────────────────
 

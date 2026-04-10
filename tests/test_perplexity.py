@@ -1,10 +1,10 @@
-"""Tests for quantbench.perplexity — perplexity-based quality scoring."""
+"""Tests for quantbenchx.perplexity — perplexity-based quality scoring."""
 
 from __future__ import annotations
 
 import math
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,
@@ -13,7 +13,7 @@ from quantbench._types import (
     QuantProfile,
     TensorInfo,
 )
-from quantbench.perplexity import (
+from quantbenchx.perplexity import (
     PerplexityDelta,
     PerplexityScore,
     estimate_perplexity_delta,

@@ -1,8 +1,8 @@
-"""Tests for quantbench.report."""
+"""Tests for quantbenchx.report."""
 
 import json
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     ModelProfile,
     QualityEstimate,
@@ -10,7 +10,7 @@ from quantbench._types import (
     QuantProfile,
     TensorInfo,
 )
-from quantbench.report import (
+from quantbenchx.report import (
     format_markdown,
     format_report_rich,
     format_report_text,

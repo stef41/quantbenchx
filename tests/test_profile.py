@@ -1,4 +1,4 @@
-"""Tests for quantbench.profile — GGUF and safetensors parsing."""
+"""Tests for quantbenchx.profile — GGUF and safetensors parsing."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     QuantbenchError,
     QuantFormat,
     TensorInfo,
 )
-from quantbench.profile import (
+from quantbenchx.profile import (
     _build_quant_profile,
     _group_tensors_into_layers,
     profile_from_dict,

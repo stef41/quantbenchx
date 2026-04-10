@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, Sequence
 
-from quantbench._types import ModelProfile
+from quantbenchx._types import ModelProfile
 
 
 @dataclass

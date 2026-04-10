@@ -1,4 +1,4 @@
-"""Generate SVG terminal screenshots for quantbench README."""
+"""Generate SVG terminal screenshots for quantbenchx README."""
 
 from rich.console import Console
 from rich.panel import Panel
@@ -20,7 +20,7 @@ header.add_row("Avg bits/weight", "4.85")
 header.add_row("Compression", "6.6x vs FP32")
 header.add_row("Method", "ggml")
 
-console.print(Panel(header, title="[bold]quantbench — Profile[/bold]", border_style="blue"))
+console.print(Panel(header, title="[bold]quantbenchx — Profile[/bold]", border_style="blue"))
 
 dt_table = Table(title="Dtype Distribution")
 dt_table.add_column("Dtype", style="bold")
@@ -47,8 +47,8 @@ console.print(Panel(q_table, title="[bold]Quality Estimate[/bold]", border_style
 console.print("  • Good balance of size and quality for most use cases")
 console.print("  • Model: ~8.0B params, 4.6 GB at 4.9 bpw")
 
-svg = console.export_svg(title="quantbench profile")
-with open("/data/users/zacharie/repogen/quantbench/assets/profile.svg", "w") as f:
+svg = console.export_svg(title="quantbenchx profile")
+with open("/data/users/zacharie/repogen/quantbenchx/assets/profile.svg", "w") as f:
     f.write(svg)
 print(f"profile.svg: {len(svg):,} bytes")
 
@@ -92,7 +92,7 @@ rec.add_row("Low quant", "Q4_K_M (4.85 bpw)")
 rec.add_row("Estimated avg BPW", "[bold]4.48[/bold]")
 console2.print(rec)
 
-svg2 = console2.export_svg(title="quantbench layers")
-with open("/data/users/zacharie/repogen/quantbench/assets/layerwise.svg", "w") as f:
+svg2 = console2.export_svg(title="quantbenchx layers")
+with open("/data/users/zacharie/repogen/quantbenchx/assets/layerwise.svg", "w") as f:
     f.write(svg2)
 print(f"layerwise.svg: {len(svg2):,} bytes")

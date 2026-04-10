@@ -1,20 +1,20 @@
-# quantbench
+# quantbenchx
 
-[![CI](https://github.com/stef41/quantbench/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/quantbench/actions/workflows/ci.yml)
+[![CI](https://github.com/stef41/quantbenchxx/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/quantbenchxx/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 
 **Quantization quality analyzer for LLMs.** Pure-Python GGUF and safetensors parsing, layerwise sensitivity analysis, quality prediction, and mixed-quantization recommendations — zero dependencies.
 
-Point quantbench at any `.gguf` or `.safetensors` file and get an instant quality report: dtype distribution, estimated perplexity impact, layer sensitivity scores, and mixed-precision recommendations.
+Point quantbenchx at any `.gguf` or `.safetensors` file and get an instant quality report: dtype distribution, estimated perplexity impact, layer sensitivity scores, and mixed-precision recommendations.
 
 <p align="center">
-  <img src="assets/profile.svg" width="700" alt="quantbench profile report" />
+  <img src="assets/profile.svg" width="700" alt="quantbenchx profile report" />
 </p>
 
-## Why quantbench?
+## Why quantbenchx?
 
-| Problem | quantbench Solution |
+| Problem | quantbenchx Solution |
 |---|---|
 | "Is Q4_K_M good enough for my use case?" | Estimated perplexity delta + risk level |
 | No way to inspect GGUF internals without llama.cpp | Pure-Python parser — just `pip install` |
@@ -25,9 +25,9 @@ Point quantbench at any `.gguf` or `.safetensors` file and get an instant qualit
 ## Installation
 
 ```bash
-pip install quantbench          # zero dependencies
-pip install quantbench[cli]     # + click, rich for terminal UI
-pip install quantbench[all]     # everything
+pip install quantbenchx          # zero dependencies
+pip install quantbenchx[cli]     # + click, rich for terminal UI
+pip install quantbenchx[all]     # everything
 ```
 
 ## Quick Start
@@ -35,7 +35,7 @@ pip install quantbench[all]     # everything
 ### 1. Profile a quantized model
 
 ```python
-from quantbench import profile_gguf, estimate_quality
+from quantbenchx import profile_gguf, estimate_quality
 
 profile = profile_gguf("Meta-Llama-3-8B-Q4_K_M.gguf")
 
@@ -52,11 +52,11 @@ print(f"Est. perplexity delta: +{quality.estimated_perplexity_delta:.4f}")
 ### 2. Layerwise analysis
 
 <p align="center">
-  <img src="assets/layerwise.svg" width="700" alt="quantbench layerwise analysis" />
+  <img src="assets/layerwise.svg" width="700" alt="quantbenchx layerwise analysis" />
 </p>
 
 ```python
-from quantbench import profile_gguf, analyze_layers, layer_sensitivity
+from quantbenchx import profile_gguf, analyze_layers, layer_sensitivity
 
 profile = profile_gguf("model.gguf")
 
@@ -73,7 +73,7 @@ for row in analyze_layers(profile):
 ### 3. Compare quantization formats
 
 ```python
-from quantbench import profile_gguf, compare_profiles, compare_formats
+from quantbenchx import profile_gguf, compare_profiles, compare_formats
 
 q4 = profile_gguf("model-Q4_K_M.gguf")
 q5 = profile_gguf("model-Q5_K_M.gguf")
@@ -93,7 +93,7 @@ for row in ranking["ranking"]:
 ### 4. Mixed-quantization recommendations
 
 ```python
-from quantbench import profile_gguf, recommend_mixed_quant
+from quantbenchx import profile_gguf, recommend_mixed_quant
 
 profile = profile_gguf("model.gguf")
 rec = recommend_mixed_quant(profile, target_bpw=4.5)
@@ -106,7 +106,7 @@ print(f"Low precision: {rec['n_low_precision_layers']} layers ({rec['low_quant']
 ### 5. Predict quality for any bpw
 
 ```python
-from quantbench import perplexity_delta
+from quantbenchx import perplexity_delta
 
 for bpw in [8.0, 6.0, 5.0, 4.5, 4.0, 3.5, 3.0, 2.0]:
     delta = perplexity_delta(bpw)
@@ -117,22 +117,22 @@ for bpw in [8.0, 6.0, 5.0, 4.5, 4.0, 3.5, 3.0, 2.0]:
 
 ```bash
 # Profile a GGUF or safetensors file
-quantbench profile model.gguf
+quantbenchx profile model.gguf
 
 # Markdown output
-quantbench profile model.gguf --markdown
+quantbenchx profile model.gguf --markdown
 
 # Save JSON report
-quantbench profile model.gguf -o report.json
+quantbenchx profile model.gguf -o report.json
 
 # Compare two files
-quantbench compare model-Q4.gguf model-Q8.gguf
+quantbenchx compare model-Q4.gguf model-Q8.gguf
 
 # Layerwise analysis
-quantbench layers model.gguf
+quantbenchx layers model.gguf
 
 # Mixed-quant recommendation
-quantbench recommend model.gguf --target-bpw 4.5
+quantbenchx recommend model.gguf --target-bpw 4.5
 ```
 
 ## Supported Formats
@@ -149,7 +149,7 @@ Q2_K, Q3_K_S, Q3_K_M, Q3_K_L, Q4_0, Q4_1, Q4_K_S, Q4_K_M, Q5_0, Q5_1, Q5_K_S, Q5
 ## Architecture
 
 ```
-quantbench/
+quantbenchx/
 ├── _types.py        # DType, TensorInfo, LayerInfo, ModelProfile, QualityEstimate
 ├── profile.py       # Pure-Python GGUF & safetensors parsers
 ├── layerwise.py     # Layer sensitivity analysis, mixed-quant recommendations
@@ -165,16 +165,16 @@ Part of the **stef41 LLM toolkit** — open-source tools for every stage of the 
 
 | Project | What it does |
 |---------|-------------|
-| [tokonomics](https://github.com/stef41/tokonomics) | Token counting & cost management for LLM APIs |
-| [datacrux](https://github.com/stef41/datacrux) | Training data quality — dedup, PII, contamination |
+| [tokonomics](https://github.com/stef41/tokonomix) | Token counting & cost management for LLM APIs |
+| [datacrux](https://github.com/stef41/datacruxai) | Training data quality — dedup, PII, contamination |
 | [castwright](https://github.com/stef41/castwright) | Synthetic instruction data generation |
 | [datamix](https://github.com/stef41/datamix) | Dataset mixing & curriculum optimization |
 | [toksight](https://github.com/stef41/toksight) | Tokenizer analysis & comparison |
 | [trainpulse](https://github.com/stef41/trainpulse) | Training health monitoring |
-| [ckpt](https://github.com/stef41/ckpt) | Checkpoint inspection, diffing & merging |
+| [ckpt](https://github.com/stef41/ckptkit) | Checkpoint inspection, diffing & merging |
 | [infermark](https://github.com/stef41/infermark) | Inference benchmarking |
-| [modeldiff](https://github.com/stef41/modeldiff) | Behavioral regression testing |
-| [vibesafe](https://github.com/stef41/vibesafe) | AI-generated code safety scanner |
+| [modeldiff](https://github.com/stef41/modeldiffx) | Behavioral regression testing |
+| [vibesafe](https://github.com/stef41/vibesafex) | AI-generated code safety scanner |
 | [injectionguard](https://github.com/stef41/injectionguard) | Prompt injection detection |
 
 ## License

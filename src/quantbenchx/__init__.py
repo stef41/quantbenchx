@@ -1,9 +1,9 @@
-"""quantbench — Quantization quality analyzer."""
+"""quantbenchx — Quantization quality analyzer."""
 from __future__ import annotations
 
 __version__ = "0.3.0"
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,
@@ -14,7 +14,7 @@ from quantbench._types import (
     QuantProfile,
     TensorInfo,
 )
-from quantbench.bandwidth import (
+from quantbenchx.bandwidth import (
     KNOWN_GPUS,
     BandwidthEstimate,
     BandwidthEstimator,
@@ -22,11 +22,11 @@ from quantbench.bandwidth import (
     compare_gpus,
     format_bandwidth_report,
 )
-from quantbench.compare import (
+from quantbenchx.compare import (
     compare_formats,
     compare_profiles,
 )
-from quantbench.imatrix import (
+from quantbenchx.imatrix import (
     ImatrixAnalysis,
     ImatrixData,
     ImatrixEntry,
@@ -34,39 +34,39 @@ from quantbench.imatrix import (
     format_imatrix_report,
     parse_imatrix,
 )
-from quantbench.layerwise import (
+from quantbenchx.layerwise import (
     analyze_layers,
     layer_sensitivity,
     recommend_mixed_quant,
 )
-from quantbench.matrix import (
+from quantbenchx.matrix import (
     KNOWN_FORMATS,
     ComparisonMatrix,
     FormatComparison,
     QuantFormatSpec,
     format_comparison_table,
 )
-from quantbench.perplexity import (
+from quantbenchx.perplexity import (
     PerplexityDelta,
     PerplexityScore,
     estimate_perplexity_delta,
     format_quality_report,
     perplexity_from_logprobs,
 )
-from quantbench.perplexity import (
+from quantbenchx.perplexity import (
     quality_score as perplexity_quality_score,
 )
-from quantbench.predict import (
+from quantbenchx.predict import (
     estimate_quality,
     perplexity_delta,
 )
-from quantbench.profile import profile_from_dict, profile_gguf, profile_safetensors
-from quantbench.recommend import (
+from quantbenchx.profile import profile_from_dict, profile_gguf, profile_safetensors
+from quantbenchx.recommend import (
     Recommendation,
     format_recommendation,
     recommend,
 )
-from quantbench.report import (
+from quantbenchx.report import (
     format_markdown,
     format_report_rich,
     format_report_text,

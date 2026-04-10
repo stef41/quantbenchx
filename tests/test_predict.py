@@ -1,9 +1,16 @@
-"""Tests for quantbench.predict."""
+"""Tests for quantbenchx.predict."""
 
 import pytest
 
-from quantbench._types import DType, LayerInfo, ModelProfile, QuantFormat, QuantProfile, TensorInfo
-from quantbench.predict import estimate_quality, perplexity_delta
+from quantbenchx._types import (
+    DType,
+    LayerInfo,
+    ModelProfile,
+    QuantFormat,
+    QuantProfile,
+    TensorInfo,
+)
+from quantbenchx.predict import estimate_quality, perplexity_delta
 
 
 def _make_profile(bpw_dtype: DType = DType.Q4_K_M) -> ModelProfile:

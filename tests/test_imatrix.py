@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from quantbench._types import QuantbenchError
-from quantbench.imatrix import (
+from quantbenchx._types import QuantbenchError
+from quantbenchx.imatrix import (
     ImatrixAnalysis,
     ImatrixData,
     ImatrixEntry,

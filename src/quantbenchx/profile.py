@@ -7,7 +7,7 @@ import struct
 from pathlib import Path
 from typing import Any, BinaryIO, Dict, List
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,

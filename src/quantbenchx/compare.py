@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from quantbench._types import ModelProfile
+from quantbenchx._types import ModelProfile
 
 
 def compare_profiles(profile_a: ModelProfile, profile_b: ModelProfile) -> Dict[str, Any]:

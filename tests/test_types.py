@@ -1,8 +1,8 @@
-"""Tests for quantbench._types."""
+"""Tests for quantbenchx._types."""
 
 import pytest
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,

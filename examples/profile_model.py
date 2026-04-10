@@ -4,7 +4,7 @@ Demonstrates: profile_from_dict(), format_report_text().
 No GGUF file needed — builds a profile from metadata.
 """
 
-from quantbench import (
+from quantbenchx import (
     DType,
     ModelProfile,
     QuantFormat,

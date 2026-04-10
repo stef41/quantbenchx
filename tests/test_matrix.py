@@ -1,8 +1,8 @@
-"""Tests for quantbench.matrix."""
+"""Tests for quantbenchx.matrix."""
 
 import pytest
 
-from quantbench.matrix import (
+from quantbenchx.matrix import (
     KNOWN_FORMATS,
     ComparisonMatrix,
     FormatComparison,

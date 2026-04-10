@@ -3,7 +3,7 @@
 Demonstrates: recommend(), format_recommendation().
 """
 
-from quantbench import (
+from quantbenchx import (
     DType,
     LayerInfo,
     ModelProfile,

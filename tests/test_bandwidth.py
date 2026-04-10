@@ -1,9 +1,9 @@
-"""Tests for quantbench.bandwidth."""
+"""Tests for quantbenchx.bandwidth."""
 
 
 import pytest
 
-from quantbench.bandwidth import (
+from quantbenchx.bandwidth import (
     KNOWN_GPUS,
     BandwidthEstimate,
     BandwidthEstimator,

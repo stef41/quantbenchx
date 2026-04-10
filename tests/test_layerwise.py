@@ -1,7 +1,7 @@
-"""Tests for quantbench.layerwise."""
+"""Tests for quantbenchx.layerwise."""
 
-from quantbench._types import DType, LayerInfo, ModelProfile, QuantFormat, TensorInfo
-from quantbench.layerwise import analyze_layers, layer_sensitivity, recommend_mixed_quant
+from quantbenchx._types import DType, LayerInfo, ModelProfile, QuantFormat, TensorInfo
+from quantbenchx.layerwise import analyze_layers, layer_sensitivity, recommend_mixed_quant
 
 
 def _make_profile(n_layers: int = 5, dtype: DType = DType.Q4_K_M) -> ModelProfile:

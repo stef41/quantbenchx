@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "quantbench"
+name = "quantbenchx"
 version = "0.3.0"
 description = "Quantization quality analyzer — pure-Python GGUF/safetensors parsing, layerwise analysis, quality prediction. Zero deps."
 readme = "README.md"
@@ -40,15 +40,15 @@ dependencies = []
 
 [project.optional-dependencies]
 cli = ["click>=8.0", "rich>=13.0"]
-all = ["quantbench[cli]"]
+all = ["quantbenchx[cli]"]
 
 [project.urls]
-Homepage = "https://github.com/stef41/quantbench"
-Repository = "https://github.com/stef41/quantbench"
-Issues = "https://github.com/stef41/quantbench/issues"
+Homepage = "https://github.com/stef41/quantbenchx"
+Repository = "https://github.com/stef41/quantbenchx"
+Issues = "https://github.com/stef41/quantbenchx/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/quantbench"]
+packages = ["src/quantbenchx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

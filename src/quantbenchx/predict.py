@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import List
 
-from quantbench._types import ModelProfile, QualityEstimate
+from quantbenchx._types import ModelProfile, QualityEstimate
 
 # Empirical perplexity delta estimates per bits-per-weight
 # Based on published quantization benchmarks (llama.cpp, GPTQ papers)

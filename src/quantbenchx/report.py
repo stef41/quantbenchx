@@ -1,4 +1,4 @@
-"""Report formatting for quantbench — text, rich, markdown, JSON."""
+"""Report formatting for quantbenchx — text, rich, markdown, JSON."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from quantbench._types import ModelProfile, QualityEstimate
+from quantbenchx._types import ModelProfile, QualityEstimate
 
 
 def report_to_dict(profile: ModelProfile, quality: QualityEstimate | None = None) -> Dict[str, Any]:
@@ -97,7 +97,7 @@ def format_report_rich(profile: ModelProfile, quality: QualityEstimate | None = 
     header.add_row("Compression", f"{profile.compression_ratio:.1f}x vs FP32")
     header.add_row("Method", profile.quant.method.value)
 
-    console.print(Panel(header, title="[bold]quantbench — Profile[/bold]", border_style="blue"))
+    console.print(Panel(header, title="[bold]quantbenchx — Profile[/bold]", border_style="blue"))
 
     # Dtype distribution
     if profile.quant.dtype_distribution:

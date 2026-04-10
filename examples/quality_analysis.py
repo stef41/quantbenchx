@@ -6,7 +6,7 @@ estimate_perplexity_delta(), format_quality_report().
 
 import math
 
-from quantbench import (
+from quantbenchx import (
     DType,
     LayerInfo,
     ModelProfile,

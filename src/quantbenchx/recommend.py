@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
-from quantbench._types import DType, ModelProfile
-from quantbench.layerwise import layer_sensitivity
+from quantbenchx._types import DType, ModelProfile
+from quantbenchx.layerwise import layer_sensitivity
 
 
 @dataclass

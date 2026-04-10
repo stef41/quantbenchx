@@ -1,8 +1,8 @@
-"""Edge-case and hardened tests for quantbench modules."""
+"""Edge-case and hardened tests for quantbenchx modules."""
 
 import pytest
 
-from quantbench._types import (
+from quantbenchx._types import (
     DType,
     LayerInfo,
     ModelProfile,
@@ -11,14 +11,14 @@ from quantbench._types import (
     QuantProfile,
     TensorInfo,
 )
-from quantbench.compare import compare_formats, compare_profiles
-from quantbench.layerwise import (
+from quantbenchx.compare import compare_formats, compare_profiles
+from quantbenchx.layerwise import (
     _estimate_layer_sensitivity,
     analyze_layers,
     layer_sensitivity,
     recommend_mixed_quant,
 )
-from quantbench.predict import _interpolate_perplexity, estimate_quality, perplexity_delta
+from quantbenchx.predict import _interpolate_perplexity, estimate_quality, perplexity_delta
 
 
 def _profile(
