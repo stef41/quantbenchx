@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use quantbenchx in your research, please cite it as below."
+type: software
+title: "quantbenchx"
+abstract: "Quantization quality analyzer for LLMs — GGUF/safetensors parsing and sensitivity analysis."
+authors:
+  - family-names: "B"
+    given-names: "Zacharie"
+    alias: "stef41"
+version: "0.3.0"
+date-released: "2026-04-11"
+license: Apache-2.0
+url: "https://github.com/stef41/quantbenchx"
+repository-code: "https://github.com/stef41/quantbenchx"
+keywords:
+  - quantization
+  - model-compression
+  - llm
+  - python
